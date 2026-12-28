@@ -1,0 +1,172 @@
+[
+  {
+    "case": "Valid art lover",
+    "email": "UNIQUE",
+    "password": "Password1*",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 201
+  },
+  {
+    "case": "Valid artist",
+    "email": "UNIQUE",
+    "password": "Password1*",
+    "accountType": "Artist",
+    "name": "John",
+    "surname": "Hale",
+    "biography": "A great sculptor",
+    "expectedStatus": 201
+  },
+  {
+    "case": "Artist without surname is allowed",
+    "email": "UNIQUE",
+    "password": "Password1*",
+    "accountType": "Artist",
+    "name": "Banksy",
+    "surname": null,
+    "biography": "Street art.",
+    "expectedStatus": 201
+  },
+  {
+    "case": "Email already registered",
+    "email": "ADMIN",
+    "password": "Password1*",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 409
+  },
+  {
+    "case": "Invalid email",
+    "email": "not-an-email",
+    "password": "Password1*",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Missing email",
+    "email": null,
+    "password": "Password1*",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Password shorter than 6",
+    "email": "UNIQUE",
+    "password": "Pa1*",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Password without a digit",
+    "email": "UNIQUE",
+    "password": "Password*",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Password without uppercase",
+    "email": "UNIQUE",
+    "password": "password1*",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Password without lowercase",
+    "email": "UNIQUE",
+    "password": "PASSWORD1*",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Password without a symbol",
+    "email": "UNIQUE",
+    "password": "Password1",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Name with digits",
+    "email": "UNIQUE",
+    "password": "Password1*",
+    "accountType": "User",
+    "name": "Jane2",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Missing name",
+    "email": "UNIQUE",
+    "password": "Password1*",
+    "accountType": "User",
+    "name": null,
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "User without surname",
+    "email": "UNIQUE",
+    "password": "Password1*",
+    "accountType": "User",
+    "name": "Jane",
+    "surname": null,
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Artist without biography",
+    "email": "UNIQUE",
+    "password": "Password1*",
+    "accountType": "Artist",
+    "name": "John",
+    "surname": "Hale",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Admin account type is not allowed",
+    "email": "UNIQUE",
+    "password": "Password1*",
+    "accountType": "Admin",
+    "name": "Someone",
+    "surname": "Admin",
+    "biography": null,
+    "expectedStatus": 400
+  },
+  {
+    "case": "Unknown account type",
+    "email": "UNIQUE",
+    "password": "Password1*",
+    "accountType": "Superuser",
+    "name": "Jane",
+    "surname": "Doe",
+    "biography": null,
+    "expectedStatus": 400
+  }
+]

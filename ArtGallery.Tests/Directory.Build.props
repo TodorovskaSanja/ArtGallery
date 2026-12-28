@@ -1,0 +1,8 @@
+<Project>
+  <!--
+    The test projects use the same settings as the app (target framework, implicit usings, nullable),
+    so they are imported from the app's Directory.Build.props instead of being repeated here.
+    This expects the app folder "ArtGallery" to sit next to this "ArtGallery.Tests" folder.
+  -->
+  <Import Project="..\ArtGallery\Directory.Build.props" />
+</Project>

@@ -1,0 +1,28 @@
+## .NET build output
+bin/
+obj/
+*.user
+*.suo
+
+## IDEs
+.vs/
+.idea/
+*.DotSettings.user
+
+## Test results and coverage reports
+TestResults/
+coverage*/
+*.trx
+
+## JMeter results
+*.jtl
+jmeter.log
+
+## Postman / Newman results
+postman/results/
+
+## Selenium screenshots
+screenshots/
+
+## JMeter run results and reports
+jmeter/results/

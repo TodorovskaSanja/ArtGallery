@@ -1,0 +1,11 @@
+global using System.Net;
+global using System.Net.Http.Json;
+global using ArtGallery.Domain.Common;
+global using ArtGallery.Domain.DTO;
+global using ArtGallery.Domain.Enums;
+global using ArtGallery.Domain.Models;
+global using ArtGallery.IntegrationTests.Infrastructure;
+global using ArtGallery.Repository;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.DependencyInjection;
+global using Xunit;

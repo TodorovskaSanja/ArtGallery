@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Runs the web app on a real port (Kestrel) with its own test database, so the browser can reach it. -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="$(AspNetPackageVersion)" />
+    <!-- Selenium 4 includes Selenium Manager, which downloads the right ChromeDriver automatically. -->
+    <PackageReference Include="Selenium.WebDriver" Version="4.*" />
+    <PackageReference Include="Selenium.Support" Version="4.*" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ArtGallery\ArtGallery.Domain\ArtGallery.Domain.csproj" />
+    <ProjectReference Include="..\..\ArtGallery\ArtGallery.Repository\ArtGallery.Repository.csproj" />
+    <ProjectReference Include="..\..\ArtGallery\ArtGallery.Web\ArtGallery.Web.csproj" />
+  </ItemGroup>
+
+</Project>

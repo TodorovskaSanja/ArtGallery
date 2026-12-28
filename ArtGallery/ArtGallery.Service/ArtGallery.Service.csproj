@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ArtGallery.Domain\ArtGallery.Domain.csproj" />
+    <ProjectReference Include="..\ArtGallery.Repository\ArtGallery.Repository.csproj" />
+  </ItemGroup>
+
+</Project>

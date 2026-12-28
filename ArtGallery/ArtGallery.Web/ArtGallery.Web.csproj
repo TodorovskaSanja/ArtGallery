@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>ArtGallery.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="$(AspNetPackageVersion)" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="$(AspNetPackageVersion)" />
+    <!-- Pulled in by the JWT packages as 10.0.2, which has a known vulnerability; pin a patched version. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="$(AspNetPackageVersion)" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="$(AspNetPackageVersion)">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="$(AspNetPackageVersion)">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ArtGallery.Domain\ArtGallery.Domain.csproj" />
+    <ProjectReference Include="..\ArtGallery.Repository\ArtGallery.Repository.csproj" />
+    <ProjectReference Include="..\ArtGallery.Service\ArtGallery.Service.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,101 @@
+{
+  "info": {
+    "_postman_id": "1fe64426-cebb-4560-be89-7032ff69192b",
+    "name": "ArtGallery API - registration validation (data-driven)",
+    "description": "Data-driven test: run with the data file postman/data/registration-cases.json (one iteration per row).\n\nCollection Runner: select the data file under 'Data'. Newman: newman run ArtGallery.validation.postman_collection.json -e environments/Local.postman_environment.json -d data/registration-cases.json",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register: {{case}}",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// One row of data/registration-cases.json per iteration (data-driven test).",
+              "// email: \"UNIQUE\" = a new unique address, \"ADMIN\" = the seeded admin's address (already registered).",
+              "const email = pm.iterationData.get(\"email\");",
+              "let resolvedEmail = email;",
+              "if (email === \"UNIQUE\") {",
+              "    resolvedEmail = `reg.${Date.now().toString(36)}.${pm.info.iteration}@gmail.com.test`;",
+              "} else if (email === \"ADMIN\") {",
+              "    resolvedEmail = pm.environment.get(\"adminEmail\");",
+              "}",
+              "",
+              "const body = {",
+              "    email: resolvedEmail,",
+              "    password: pm.iterationData.get(\"password\"),",
+              "    accountType: pm.iterationData.get(\"accountType\"),",
+              "    name: pm.iterationData.get(\"name\"),",
+              "    surname: pm.iterationData.get(\"surname\"),",
+              "    biography: pm.iterationData.get(\"biography\")",
+              "};",
+              "// Leave out the fields that are null in the data file, like a client that doesn't send them.",
+              "Object.keys(body).forEach(key => { if (body[key] === null || body[key] === undefined) delete body[key]; });",
+              "pm.variables.set(\"registrationBody\", JSON.stringify(body));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const testCase = pm.iterationData.get(\"case\");",
+              "const expected = pm.iterationData.get(\"expectedStatus\");",
+              "",
+              "pm.test(`${testCase}: status is ${expected}`, () => pm.response.to.have.status(expected));",
+              "",
+              "if (expected === 201) {",
+              "    pm.test(`${testCase}: returns a token`, () => pm.expect(pm.response.json().token).to.be.a(\"string\"));",
+              "} else {",
+              "    pm.test(`${testCase}: error is ProblemDetails`, () => {",
+              "        pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\");",
+              "        pm.expect(pm.response.json().status).to.eql(expected);",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{{registrationBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      }
+    }
+  ]
+}
